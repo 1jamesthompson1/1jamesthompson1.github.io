@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple bridge score keeper: enter the contract, declarer and tricks, and it keeps both team scores."
+    />
+    <meta name="theme-color" content="#0c3b2a" />
+    <title>Bridge Scorer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c3b2a'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23c9a227'%3E%E2%99%A0%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <div class="hero">
+        <span class="hero-suit hero-suit-one" aria-hidden="true">♠</span>
+        <span class="hero-suit hero-suit-two" aria-hidden="true">♥</span>
+        <span class="hero-suit hero-suit-three" aria-hidden="true">♦</span>
+
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">♠</span>
+            <div>
+              <h1>Bridge Scorer</h1>
+              <p>Keep the score, skip the maths.</p>
+            </div>
+          </div>
+          <button id="new-game" class="button button-quiet" type="button">
+            New game
+          </button>
+        </header>
+
+        <section class="scoreboard" aria-label="Team scores">
+        <div class="team-card team-ns">
+          <div class="team-heading">
+            <span class="team-dot" aria-hidden="true"></span>
+            <span class="team-name">North–South</span>
+          </div>
+          <div class="team-score" id="score-ns">0</div>
+          <div class="team-caption" id="caption-ns">0 deals scored</div>
+        </div>
+
+        <div class="versus" aria-hidden="true">vs</div>
+
+        <div class="team-card team-ew">
+          <div class="team-heading">
+            <span class="team-dot" aria-hidden="true"></span>
+            <span class="team-name">East–West</span>
+          </div>
+          <div class="team-score" id="score-ew">0</div>
+          <div class="team-caption" id="caption-ew">0 deals scored</div>
+        </div>
+      </section>
+      </div>
+
+      <main class="layout">
+        <section class="card entry-card" aria-labelledby="entry-title">
+          <div class="card-heading">
+            <h2 id="entry-title">Score a deal</h2>
+            <span class="deal-badge" id="deal-badge">Deal 1</span>
+          </div>
+
+          <div class="step">
+            <div class="step-label">
+              <span class="step-number">1</span>
+              <span>The contract</span>
+            </div>
+
+            <div class="contract-hero" aria-hidden="true">
+              <span id="contract-level">4</span>
+              <span id="contract-suit" class="contract-suit red">♥</span>
+              <span id="contract-double" class="contract-double"></span>
+            </div>
+
+            <div
+              class="segmented level-row"
+              id="level-row"
+              role="group"
+              aria-label="Contract level"
+            ></div>
+            <div
+              class="segmented strain-row"
+              id="strain-row"
+              role="group"
+              aria-label="Trump suit"
+            ></div>
+          </div>
+
+          <div class="step">
+            <div class="step-label">
+              <span class="step-number">2</span>
+              <span>Declarer</span>
+            </div>
+
+            <div class="declarer-table" id="declarer-table">
+              <button class="seat seat-n" data-seat="N" type="button">
+                <span class="seat-letter">N</span>
+                <span class="seat-name">North</span>
+              </button>
+              <button class="seat seat-w" data-seat="W" type="button">
+                <span class="seat-letter">W</span>
+                <span class="seat-name">West</span>
+              </button>
+              <div class="table-centre" aria-hidden="true">
+                <span class="table-suit">♠</span>
+                <span class="table-hint">who bid it?</span>
+              </div>
+              <button class="seat seat-e" data-seat="E" type="button">
+                <span class="seat-letter">E</span>
+                <span class="seat-name">East</span>
+              </button>
+              <button class="seat seat-s" data-seat="S" type="button">
+                <span class="seat-letter">S</span>
+                <span class="seat-name">South</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-label">
+              <span class="step-number">3</span>
+              <span>Tricks won by declarer's side</span>
+            </div>
+
+            <div
+              class="tricks-grid"
+              id="tricks-grid"
+              role="group"
+              aria-label="Tricks won by declarer's side"
+            ></div>
+
+            <p class="tricks-hint" id="tricks-hint">
+              Pick the number of tricks the declaring partnership took.
+            </p>
+          </div>
+
+          <div class="options-row">
+            <div class="option-group">
+              <span class="option-label">Vulnerable</span>
+              <div
+                class="segmented small"
+                id="vul-row"
+                role="group"
+                aria-label="Vulnerability"
+              >
+                <button type="button" data-vul="none">None</button>
+                <button type="button" data-vul="ns">NS</button>
+                <button type="button" data-vul="ew">EW</button>
+                <button type="button" data-vul="both">Both</button>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <span class="option-label">Doubled</span>
+              <div
+                class="segmented small"
+                id="double-row"
+                role="group"
+                aria-label="Doubling"
+              >
+                <button type="button" data-doubled="1">—</button>
+                <button type="button" data-doubled="2">X</button>
+                <button type="button" data-doubled="4">XX</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview" id="preview" aria-live="polite">
+            <div class="preview-empty">
+              Pick the tricks won to see the score.
+            </div>
+          </div>
+
+          <button id="add-deal" class="button button-primary" type="button" disabled>
+            Add this deal
+          </button>
+        </section>
+
+        <div class="side-column">
+          <section class="card history-card" aria-labelledby="history-title">
+          <div class="card-heading">
+            <h2 id="history-title">Deals</h2>
+            <button
+              id="undo-deal"
+              class="button button-quiet button-small"
+              type="button"
+              disabled
+            >
+              Undo last
+            </button>
+          </div>
+
+          <div id="history" class="history"></div>
+
+          <div id="empty-state" class="empty-state">
+            <div class="empty-suits" aria-hidden="true">♠ ♥ ♦ ♣</div>
+            <p>No deals yet.</p>
+            <p class="muted">Score the first hand above and it will appear here.</p>
+          </div>
+        </section>
+
+        <details class="card scoring-card">
+          <summary>
+            <span>How the scoring works</span>
+            <span class="summary-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="scoring-copy">
+            <p>
+              This uses standard duplicate bridge scoring. Points go to the
+              declaring side when a contract makes, and to the defenders when it
+              goes down.
+            </p>
+            <ul>
+              <li>
+                <strong>Contract and overtricks</strong> — 20 points per trick in
+                clubs or diamonds, 30 in hearts or spades, and 40 for the first
+                trick of no-trumps then 30 each.
+              </li>
+              <li>
+                <strong>Bonuses</strong> — 50 for a part-score, 300/500 for a
+                game, and 500/750 or 1000/1500 for a small or grand slam
+                (non-vulnerable/vulnerable).
+              </li>
+              <li>
+                <strong>Doubles</strong> — doubled contract points, overtricks
+                and penalties are increased; making a doubled contract adds 50
+                (100 redoubled).
+              </li>
+              <li>
+                <strong>Vulnerability</strong> — vulnerable sides concede more per
+                undertrick but earn bigger game and slam bonuses.
+              </li>
+            </ul>
+            <p class="muted">
+              Honours are not included. Scores are saved on this device, so you
+              can close the page and come back to the same game.
+            </p>
+          </div>
+        </details>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Duplicate-style scoring · saved on this device</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="scoring.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
