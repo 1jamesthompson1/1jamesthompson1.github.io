@@ -1,7 +1,5 @@
 project:
   type: website
-  resources:
-    - "bridge-scorer/**"
 
 bibliography: references.bib
 
