@@ -21,6 +21,18 @@ uv run new.py short "My Short Form Title" -c category
 
 This creates a new short form post in `shorts/my-short-form-title.qmd` with the appropriate front matter, yet *It doest not* put you on a new git branch.
 
+## LessWrong quick takes
+
+Quick takes posted on [LessWrong](https://www.lesswrong.com/users/1jamesthompson1) are synced into generated short-form pages in `shorts/`. They appear in the [Short Forms](shorts.qmd) listing and the homepage's Recent Shorts exactly like the hand-written shorts, with a link to the original LessWrong post at the bottom of each page.
+
+The sync uses LessWrong's per-user shortform RSS feed and runs automatically as a Quarto pre-render step (see `pre-render` in `_quarto.yml`). To refresh it manually:
+
+```bash
+uv run python scripts/sync_lesswrong.py
+```
+
+If the feed cannot be reached, the existing YAML file is left in place so the site can still build.
+
 ## Previewing the site locally
 
 Yo ucan preview this using quarto

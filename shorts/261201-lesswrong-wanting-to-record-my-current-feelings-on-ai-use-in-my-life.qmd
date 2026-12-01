@@ -1,0 +1,16 @@
+---
+title: "Wanting to record my current feelings on AI use in my life. Coding is automated."
+date: "2026-12-01"
+lesswrong_id: "e2hBfQkgpEGNSinAg"
+lesswrong_url: "https://www.lesswrong.com/posts/XgKHMer5gxqKyxGWv/1jamesthompson1-s-shortform?commentId=e2hBfQkgpEGNSinAg"
+---
+
+In the last 4 months I have felt what feels like a sizable shift in the ability of my AI coding agent (opencode) to actually complete the task that I gave it. I have a \$10 per month subscription to opencode/go and that gives me enough use that I can automate nearly all of my code writing. The code is simply a way for me to get something done, I am not loosing much be not thinking about it. The "cost of code" has dropped to near zero in my mind---that seems like a very big deal.
+
+Importantly everything I write in all forms (emails, texts, blog posts, articles) etc is all hand written with only an AI reviewer for intellectually complex posts. That is because the writing itself is hugely important process of thinking and I am not keen on automating my thinking anytime soon. I importantly don't let AI provide input on personal matters as I have no interested in deferring my agency.
+
+I also use AI assistants for a google replacement in many ways (recipes, product research etc)
+
+---
+
+[Read the original quick take on LessWrong →](https://www.lesswrong.com/posts/XgKHMer5gxqKyxGWv/1jamesthompson1-s-shortform?commentId=e2hBfQkgpEGNSinAg)

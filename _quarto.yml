@@ -1,5 +1,7 @@
 project:
   type: website
+  # Refresh the LessWrong quick-takes listing before each render.
+  pre-render: uv run python scripts/sync_lesswrong.py
 
 bibliography: references.bib
 

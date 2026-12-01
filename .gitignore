@@ -6,3 +6,6 @@ _freeze
 .venv/
 .vscode
 **/*.quarto_ipynb
+
+__pycache__/
+*.pyc
